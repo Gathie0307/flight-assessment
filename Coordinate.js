@@ -1,5 +1,3 @@
-// Coordinate.js
-
 export default class Coordinate {
   constructor(x, y) {
     if (x < -180 || x > 180) {

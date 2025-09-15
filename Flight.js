@@ -1,6 +1,4 @@
-// Flight.js
 import Coordinate from './Coordinate.js';
-import Airspace from './Airspace.js';
 
 export default class Flight {
   constructor(
@@ -8,24 +6,15 @@ export default class Flight {
     arrivalAerodrome,
     departureTime,
     arrivalTime,
-    location,
-    airspace
+    location
   ) {
-    if (!(location instanceof Coordinate)) {
-      throw new TypeError('location must be a Coordinate instance');
-    }
-    if (!(airspace instanceof Airspace)) {
-      throw new TypeError('airspace must be an Airspace instance');
-    }
-
     this.departureAerodrome = departureAerodrome;
     this.arrivalAerodrome = arrivalAerodrome;
     this.departureTime =
       departureTime instanceof Date ? departureTime : new Date(departureTime);
     this.arrivalTime =
       arrivalTime instanceof Date ? arrivalTime : new Date(arrivalTime);
-    this.location = location;
-    this.airspace = airspace;
+    this.location = location
   }
 
   getArrivalAerodrome() {
@@ -49,6 +38,11 @@ export default class Flight {
   }
 
   isInAirspace() {
+    /*
+    location(80, -70)
+   
+
+    */
     return this.airspace.containsCoordinate(this.location);
   }
 

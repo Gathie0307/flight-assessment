@@ -1,4 +1,3 @@
-// Airspace.js
 import Coordinate from './Coordinate.js';
 
 export default class Airspace {
